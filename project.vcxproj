@@ -44,7 +44,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)includes\;$(SolutionDir)depends\imgui;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)gui\helpers\colors;$(SolutionDir)gui\helpers\vector;$(SolutionDir)gui\helpers\render;$(SolutionDir)includes\;$(SolutionDir)depends\imgui;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)depends\directx\library\x64;$(SolutionDir)depends\freetype\library;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -310,6 +310,8 @@
     <ClInclude Include="gui\helpers\colors\colors.hpp" />
     <ClInclude Include="gui\helpers\layout\include.h" />
     <ClInclude Include="gui\helpers\layout\layout.hpp" />
+    <ClInclude Include="gui\helpers\render\enums.hpp" />
+    <ClInclude Include="gui\helpers\render\objects.hpp" />
     <ClInclude Include="gui\helpers\render\wrapped.hpp" />
     <ClInclude Include="gui\helpers\vector\vector.hpp" />
     <ClInclude Include="includes\globals.hpp" />

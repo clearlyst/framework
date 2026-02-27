@@ -713,6 +713,12 @@
     <ClInclude Include="gui\helpers\vector\vector.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="gui\helpers\render\objects.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="gui\helpers\render\enums.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="depends\directx\include\D3DX_DXGIFormatConvert.inl">
