@@ -6,7 +6,9 @@ void c_render::init()
     io->IniFilename = nullptr;
     io->LogFilename = nullptr;
 
-    fonts[FONT_MENU_REGULAR] = create_from_system(io, "Verdana", 16.0f);
+	int rasterizer_pixelizate_flags = ImGuiFreeTypeBuilderFlags_Monochrome | ImGuiFreeTypeBuilderFlags_MonoHinting | ImGuiFreeTypeBuilderFlags_Bitmap; 
+
+    fonts[FONT_MENU_REGULAR] = create_from_system(io, "Tahoma", 11.0f, rasterizer_pixelizate_flags);
 }
 
 bool c_render::get_system_font_path(std::string_view font_name, std::string& result) {
