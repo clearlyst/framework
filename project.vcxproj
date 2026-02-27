@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{d9300862-756c-44f9-972e-d3daeb5af4e0}</ProjectGuid>
+    <RootNamespace>project</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <IncludePath>$(SolutionDir)includes\;$(SolutionDir)depends\imgui;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)depends\directx\library\x64;$(SolutionDir)depends\freetype\library;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <AdditionalIncludeDirectories>
+      </AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EntryPointSymbol>
+      </EntryPointSymbol>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="depends\imgui\imgui.cpp" />
+    <ClCompile Include="depends\imgui\imgui_demo.cpp" />
+    <ClCompile Include="depends\imgui\imgui_draw.cpp" />
+    <ClCompile Include="depends\imgui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="depends\imgui\imgui_impl_win32.cpp" />
+    <ClCompile Include="depends\imgui\imgui_tables.cpp" />
+    <ClCompile Include="depends\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="gui\elements\base.cpp" />
+    <ClCompile Include="gui\elements\button\button.cpp" />
+    <ClCompile Include="gui\elements\category\category.cpp" />
+    <ClCompile Include="gui\elements\checkbox\checkbox.cpp" />
+    <ClCompile Include="gui\elements\colorpicker\colorpicker.cpp" />
+    <ClCompile Include="gui\elements\group\group.cpp" />
+    <ClCompile Include="gui\elements\keybind\keybind.cpp" />
+    <ClCompile Include="gui\elements\label\label.cpp" />
+    <ClCompile Include="gui\elements\select\select.cpp" />
+    <ClCompile Include="gui\elements\separator\separator.cpp" />
+    <ClCompile Include="gui\elements\slider\slider.cpp" />
+    <ClCompile Include="gui\elements\tab\tab.cpp" />
+    <ClCompile Include="gui\elements\textinput\textinput.cpp" />
+    <ClCompile Include="gui\elements\window\window.cpp" />
+    <ClCompile Include="gui\helpers\colors\colors.cpp" />
+    <ClCompile Include="gui\helpers\layout\layout.cpp" />
+    <ClCompile Include="gui\helpers\render\wrapped.cpp" />
+    <ClCompile Include="interfaces\ui.cpp" />
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="depends\directx\include\audiodefs.h" />
+    <ClInclude Include="depends\directx\include\comdecl.h" />
+    <ClInclude Include="depends\directx\include\D2D1.h" />
+    <ClInclude Include="depends\directx\include\D2D1Helper.h" />
+    <ClInclude Include="depends\directx\include\D2DBaseTypes.h" />
+    <ClInclude Include="depends\directx\include\D2Derr.h" />
+    <ClInclude Include="depends\directx\include\D3D10.h" />
+    <ClInclude Include="depends\directx\include\D3D10effect.h" />
+    <ClInclude Include="depends\directx\include\d3d10misc.h" />
+    <ClInclude Include="depends\directx\include\d3d10sdklayers.h" />
+    <ClInclude Include="depends\directx\include\D3D10shader.h" />
+    <ClInclude Include="depends\directx\include\D3D10_1.h" />
+    <ClInclude Include="depends\directx\include\D3D10_1shader.h" />
+    <ClInclude Include="depends\directx\include\D3D11.h" />
+    <ClInclude Include="depends\directx\include\D3D11SDKLayers.h" />
+    <ClInclude Include="depends\directx\include\D3D11Shader.h" />
+    <ClInclude Include="depends\directx\include\d3d9.h" />
+    <ClInclude Include="depends\directx\include\d3d9caps.h" />
+    <ClInclude Include="depends\directx\include\d3d9types.h" />
+    <ClInclude Include="depends\directx\include\D3Dcommon.h" />
+    <ClInclude Include="depends\directx\include\D3Dcompiler.h" />
+    <ClInclude Include="depends\directx\include\D3DCSX.h" />
+    <ClInclude Include="depends\directx\include\D3DX10.h" />
+    <ClInclude Include="depends\directx\include\d3dx10async.h" />
+    <ClInclude Include="depends\directx\include\D3DX10core.h" />
+    <ClInclude Include="depends\directx\include\D3DX10math.h" />
+    <ClInclude Include="depends\directx\include\D3DX10mesh.h" />
+    <ClInclude Include="depends\directx\include\D3DX10tex.h" />
+    <ClInclude Include="depends\directx\include\D3DX11.h" />
+    <ClInclude Include="depends\directx\include\D3DX11async.h" />
+    <ClInclude Include="depends\directx\include\D3DX11core.h" />
+    <ClInclude Include="depends\directx\include\D3DX11tex.h" />
+    <ClInclude Include="depends\directx\include\d3dx9.h" />
+    <ClInclude Include="depends\directx\include\d3dx9anim.h" />
+    <ClInclude Include="depends\directx\include\d3dx9core.h" />
+    <ClInclude Include="depends\directx\include\d3dx9effect.h" />
+    <ClInclude Include="depends\directx\include\d3dx9math.h" />
+    <ClInclude Include="depends\directx\include\d3dx9mesh.h" />
+    <ClInclude Include="depends\directx\include\d3dx9shader.h" />
+    <ClInclude Include="depends\directx\include\d3dx9shape.h" />
+    <ClInclude Include="depends\directx\include\d3dx9tex.h" />
+    <ClInclude Include="depends\directx\include\d3dx9xof.h" />
+    <ClInclude Include="depends\directx\include\Dcommon.h" />
+    <ClInclude Include="depends\directx\include\dinput.h" />
+    <ClInclude Include="depends\directx\include\dinputd.h" />
+    <ClInclude Include="depends\directx\include\dsconf.h" />
+    <ClInclude Include="depends\directx\include\dsetup.h" />
+    <ClInclude Include="depends\directx\include\dsound.h" />
+    <ClInclude Include="depends\directx\include\DWrite.h" />
+    <ClInclude Include="depends\directx\include\dxdiag.h" />
+    <ClInclude Include="depends\directx\include\DxErr.h" />
+    <ClInclude Include="depends\directx\include\dxfile.h" />
+    <ClInclude Include="depends\directx\include\DXGI.h" />
+    <ClInclude Include="depends\directx\include\DXGIFormat.h" />
+    <ClInclude Include="depends\directx\include\DXGIType.h" />
+    <ClInclude Include="depends\directx\include\dxsdkver.h" />
+    <ClInclude Include="depends\directx\include\gameux.h" />
+    <ClInclude Include="depends\directx\include\PIXPlugin.h" />
+    <ClInclude Include="depends\directx\include\rmxfguid.h" />
+    <ClInclude Include="depends\directx\include\rmxftmpl.h" />
+    <ClInclude Include="depends\directx\include\rpcsal.h" />
+    <ClInclude Include="depends\directx\include\X3DAudio.h" />
+    <ClInclude Include="depends\directx\include\xact3.h" />
+    <ClInclude Include="depends\directx\include\xact3d3.h" />
+    <ClInclude Include="depends\directx\include\xact3wb.h" />
+    <ClInclude Include="depends\directx\include\XAPO.h" />
+    <ClInclude Include="depends\directx\include\XAPOBase.h" />
+    <ClInclude Include="depends\directx\include\XAPOFX.h" />
+    <ClInclude Include="depends\directx\include\XAudio2.h" />
+    <ClInclude Include="depends\directx\include\XAudio2fx.h" />
+    <ClInclude Include="depends\directx\include\XDSP.h" />
+    <ClInclude Include="depends\directx\include\XInput.h" />
+    <ClInclude Include="depends\directx\include\xma2defs.h" />
+    <ClInclude Include="depends\directx\include\xnamath.h" />
+    <ClInclude Include="depends\freetype\include\freetype\config\ftconfig.h" />
+    <ClInclude Include="depends\freetype\include\freetype\config\ftheader.h" />
+    <ClInclude Include="depends\freetype\include\freetype\config\ftmodule.h" />
+    <ClInclude Include="depends\freetype\include\freetype\config\ftoption.h" />
+    <ClInclude Include="depends\freetype\include\freetype\config\ftstdlib.h" />
+    <ClInclude Include="depends\freetype\include\freetype\config\integer-types.h" />
+    <ClInclude Include="depends\freetype\include\freetype\config\mac-support.h" />
+    <ClInclude Include="depends\freetype\include\freetype\config\public-macros.h" />
+    <ClInclude Include="depends\freetype\include\freetype\freetype.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftadvanc.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftbbox.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftbdf.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftbitmap.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftbzip2.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftcache.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftchapters.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftcid.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftcolor.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftdriver.h" />
+    <ClInclude Include="depends\freetype\include\freetype\fterrdef.h" />
+    <ClInclude Include="depends\freetype\include\freetype\fterrors.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftfntfmt.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftgasp.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftglyph.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftgxval.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftgzip.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftimage.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftincrem.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftlcdfil.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftlist.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftlogging.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftlzw.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftmac.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftmm.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftmodapi.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftmoderr.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftotval.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftoutln.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftparams.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftpfr.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftrender.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftsizes.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftsnames.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftstroke.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftsynth.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftsystem.h" />
+    <ClInclude Include="depends\freetype\include\freetype\fttrigon.h" />
+    <ClInclude Include="depends\freetype\include\freetype\fttypes.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ftwinfnt.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\autohint.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\cffotypes.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\cfftypes.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\compiler-macros.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftcalc.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftdebug.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftdrv.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftgloadr.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\fthash.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftmemory.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftmmtypes.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftobjs.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftpsprop.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftrfork.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftserv.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftstream.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\fttrace.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\ftvalid.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\psaux.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\pshints.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svbdf.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svcfftl.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svcid.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svfntfmt.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svgldict.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svgxval.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svkern.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svmetric.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svmm.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svotval.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svpfr.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svpostnm.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svprop.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svpscmap.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svpsinfo.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svsfnt.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svttcmap.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svtteng.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svttglyf.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\services\svwinfnt.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\sfnt.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\svginterface.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\t1types.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\tttypes.h" />
+    <ClInclude Include="depends\freetype\include\freetype\internal\wofftypes.h" />
+    <ClInclude Include="depends\freetype\include\freetype\otsvg.h" />
+    <ClInclude Include="depends\freetype\include\freetype\t1tables.h" />
+    <ClInclude Include="depends\freetype\include\freetype\ttnameid.h" />
+    <ClInclude Include="depends\freetype\include\freetype\tttables.h" />
+    <ClInclude Include="depends\freetype\include\freetype\tttags.h" />
+    <ClInclude Include="depends\freetype\include\ft2build.h" />
+    <ClInclude Include="depends\imgui\imconfig.h" />
+    <ClInclude Include="depends\imgui\imgui.h" />
+    <ClInclude Include="depends\imgui\imgui_impl_dx11.h" />
+    <ClInclude Include="depends\imgui\imgui_impl_win32.h" />
+    <ClInclude Include="depends\imgui\imgui_internal.h" />
+    <ClInclude Include="depends\imgui\imstb_rectpack.h" />
+    <ClInclude Include="depends\imgui\imstb_textedit.h" />
+    <ClInclude Include="depends\imgui\imstb_truetype.h" />
+    <ClInclude Include="gui\elements\base.hpp" />
+    <ClInclude Include="gui\elements\button\button.hpp" />
+    <ClInclude Include="gui\elements\category\category.hpp" />
+    <ClInclude Include="gui\elements\checkbox\checkbox.hpp" />
+    <ClInclude Include="gui\elements\colorpicker\colorpicker.hpp" />
+    <ClInclude Include="gui\elements\group\group.hpp" />
+    <ClInclude Include="gui\elements\keybind\keybind.hpp" />
+    <ClInclude Include="gui\elements\label\label.hpp" />
+    <ClInclude Include="gui\elements\select\select.hpp" />
+    <ClInclude Include="gui\elements\separator\separator.hpp" />
+    <ClInclude Include="gui\elements\slider\slider.hpp" />
+    <ClInclude Include="gui\elements\tab\tab.hpp" />
+    <ClInclude Include="gui\elements\textinput\textinput.hpp" />
+    <ClInclude Include="gui\elements\window\window.hpp" />
+    <ClInclude Include="gui\helpers\colors\colors.hpp" />
+    <ClInclude Include="gui\helpers\layout\layout.hpp" />
+    <ClInclude Include="gui\helpers\render\wrapped.hpp" />
+    <ClInclude Include="includes\globals.hpp" />
+    <ClInclude Include="interfaces\ui.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="depends\directx\include\D3DX10math.inl" />
+    <None Include="depends\directx\include\d3dx9math.inl" />
+    <None Include="depends\directx\include\D3DX_DXGIFormatConvert.inl" />
+    <None Include="depends\directx\include\xnamathconvert.inl" />
+    <None Include="depends\directx\include\xnamathmatrix.inl" />
+    <None Include="depends\directx\include\xnamathmisc.inl" />
+    <None Include="depends\directx\include\xnamathvector.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="depends\directx\library\x64\d3d11.lib" />
+    <Library Include="depends\directx\library\x64\d3dcompiler.lib" />
+    <Library Include="depends\directx\library\x64\dxgi.lib" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
