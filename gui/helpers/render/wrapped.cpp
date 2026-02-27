@@ -12,7 +12,7 @@ void c_render::init()
     fonts[FONT_MENU_BOLD] = create_from_system(io, "Tahoma Bold", 16.0f, rasterizer_flags);
 }
 
-void c_render::draw_cached_data()
+void c_render::draw_cached_data(ImDrawList* draw_list)
 {
     std::deque<draw_command_t> local_copy;
 
@@ -23,8 +23,6 @@ void c_render::draw_cached_data()
 
         local_copy.swap(m_thread_safe_draw_data);
     }
-
-    ImDrawList* draw_list = ImGui::GetForegroundDrawList();
 
     for (auto& cmd : local_copy)
     {
@@ -143,7 +141,7 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
 {
     draw_list->PushTextureID(fonts[m_font]->OwnerAtlas->TexID);
 
-    const auto size = calc_size(m_font, m_text);
+    const auto size = measure_text(m_font, m_text);
 
     c_vector_2d position = m_position;
 
@@ -180,7 +178,7 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
     draw_list->PopTextureID();
 }
 
-c_vector_2d c_render::calc_size(int m_font, const std::string& text)
+c_vector_2d c_render::measure_text(int m_font, const std::string& text)
 {
     auto size = fonts[m_font]->CalcTextSizeA(fonts[m_font]->LegacySize, FLT_MAX, 0.f, text.c_str());
 

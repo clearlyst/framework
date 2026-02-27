@@ -76,12 +76,13 @@ int main(int argc, char** argv) {
         ImGui_ImplWin32_NewFrame();
         ImGui::NewFrame();
 
-        ImGui::GetForegroundDrawList()->ChannelsSplit(8);
-        ImGui::GetForegroundDrawList()->ChannelsSetCurrent(0);
-
         ImGui::ShowDemoWindow();
 
-        renderer.draw_cached_data();
+		auto draw_list = ImGui::GetForegroundDrawList();
+
+		renderer.split_layers(draw_list, 8);
+        renderer.set_layer(draw_list, 1);
+        renderer.draw_cached_data(draw_list);
         renderer.submit(text_draw_object_t{ { 50.f, 15.f }, { 255, 255, 255, 255 }, c_color{ 0, 0, 0, 255 }.adjust_alpha( 0.8f ), FONT_MENU_REGULAR,  "Hello, world!", e_text_flags::text_flag_outline });
 
         ImGui::Render();

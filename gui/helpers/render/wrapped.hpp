@@ -10,7 +10,7 @@ class c_render
 public:
 	void init();
 
-	void draw_cached_data();
+	void draw_cached_data(ImDrawList* draw_list);
 
 	void split_layers(ImDrawList* draw_list, int index);
 	void set_layer(ImDrawList* draw_list, int index);
@@ -34,7 +34,7 @@ private:
 	void draw_cirlce(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, float m_thickness, int m_outline_flags);
 	void draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int draw_flags);
 
-	c_vector_2d calc_size(int m_font, const std::string& text);
+	c_vector_2d measure_text(int m_font, const std::string& text);
 
 	static bool get_system_font_path(std::string_view font_name, std::string& result);
 	static ImFont* create_from_system(ImGuiIO* io, std::string_view font_name, float size, int rasterizer_flags = 0, std::initializer_list<ImWchar> glyph_ranges = {});
