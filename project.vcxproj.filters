@@ -99,6 +99,9 @@
     <ClCompile Include="gui\helpers\vector\vector.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="depends\freetype\imgui_freetype.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="interfaces\ui.hpp">
@@ -719,6 +722,9 @@
     <ClInclude Include="gui\helpers\render\enums.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="depends\freetype\imgui_freetype.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="depends\directx\include\D3DX_DXGIFormatConvert.inl">
@@ -747,5 +753,6 @@
     <Library Include="depends\directx\library\x64\d3d11.lib" />
     <Library Include="depends\directx\library\x64\dxgi.lib" />
     <Library Include="depends\directx\library\x64\d3dcompiler.lib" />
+    <Library Include="depends\freetype\library\debug-x64\freetype.lib" />
   </ItemGroup>
 </Project>

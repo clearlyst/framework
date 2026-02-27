@@ -5,3 +5,5 @@
 /.vs
 /project/x64/Debug
 /x64/Debug
+/output/Debug
+/project/temp/Debug

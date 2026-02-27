@@ -44,8 +44,10 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)gui\helpers\colors;$(SolutionDir)gui\helpers\vector;$(SolutionDir)gui\helpers\render;$(SolutionDir)includes\;$(SolutionDir)depends\imgui;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)gui\helpers\colors;$(SolutionDir)gui\helpers\vector;$(SolutionDir)gui\helpers\render;$(SolutionDir)includes\;$(SolutionDir)depends\imgui;$(SolutionDir)\depends\freetype;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)depends\directx\library\x64;$(SolutionDir)depends\freetype\library;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
+    <OutDir>$(SolutionDir)output\$(Configuration)\</OutDir>
+    <IntDir>$(ShortProjectName)\temp\$(Configuration)\</IntDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -80,6 +82,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="depends\freetype\imgui_freetype.cpp" />
     <ClCompile Include="depends\imgui\imgui.cpp" />
     <ClCompile Include="depends\imgui\imgui_demo.cpp" />
     <ClCompile Include="depends\imgui\imgui_draw.cpp" />
@@ -184,6 +187,7 @@
     <ClInclude Include="depends\directx\include\XInput.h" />
     <ClInclude Include="depends\directx\include\xma2defs.h" />
     <ClInclude Include="depends\directx\include\xnamath.h" />
+    <ClInclude Include="depends\freetype\imgui_freetype.h" />
     <ClInclude Include="depends\freetype\include\freetype\config\ftconfig.h" />
     <ClInclude Include="depends\freetype\include\freetype\config\ftheader.h" />
     <ClInclude Include="depends\freetype\include\freetype\config\ftmodule.h" />
@@ -330,6 +334,7 @@
     <Library Include="depends\directx\library\x64\d3d11.lib" />
     <Library Include="depends\directx\library\x64\d3dcompiler.lib" />
     <Library Include="depends\directx\library\x64\dxgi.lib" />
+    <Library Include="depends\freetype\library\debug-x64\freetype.lib" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

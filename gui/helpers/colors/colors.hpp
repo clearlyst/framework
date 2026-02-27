@@ -15,6 +15,7 @@ public:
 
     static c_color hsba(float hue, float saturation, float brightness, float alpha = 1.0f);
     static c_color interpolate(const c_color& from, const c_color& to, float t);
+    static c_color hex_to_rgb(std::string hex_color);
 
     std::uint32_t to_u32() const;
 };

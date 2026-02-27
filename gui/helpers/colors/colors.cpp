@@ -20,7 +20,7 @@ c_color::c_color(float r_, float g_, float b_, float a_)
 
 c_color c_color::adjust_alpha(float multiplier) const
 {
-   // multiplier = std::clamp(multiplier, 0.0f, 1.0f);
+    multiplier = std::clamp(multiplier, 0.0f, 1.0f);
 
     c_color result = *this;
     result.a = static_cast<std::uint8_t>(a * multiplier);
@@ -60,8 +60,7 @@ c_color c_color::hsba(float hue, float saturation, float brightness, float alpha
 
 c_color c_color::interpolate(const c_color& from, const c_color& to, float t)
 {
-    /* note best idea clamping value that's can be custom like from 0 to 365 */
-    // t = std::clamp(t, 0.0f, 1.0f);
+    t = std::clamp(t, 0.0f, 1.0f);
 
     /* make another file math.h */
     auto lerp = [](std::uint8_t a, std::uint8_t b, float t_val)
@@ -75,6 +74,30 @@ c_color c_color::interpolate(const c_color& from, const c_color& to, float t)
         lerp(from.b, to.b, t),
         lerp(from.a, to.a, t)
     );
+}
+
+c_color c_color::hex_to_rgb(std::string hex) {
+    if (hex.empty())
+        return c_color(0, 0, 0);
+
+    unsigned int value = std::stoul(hex[0] == '#' ? hex.substr(1) : hex, nullptr, 16);
+
+    int red, green, blue, alpha;
+
+    if (hex.length() <= 7) { 
+        red = (value >> 16) & 0xFF;
+        green = (value >> 8) & 0xFF;
+        blue = value & 0xFF;
+        alpha = 255;
+    }
+    else { 
+        red = (value >> 24) & 0xFF;
+        green = (value >> 16) & 0xFF;
+        blue = (value >> 8) & 0xFF;
+        alpha = value & 0xFF;
+    }
+
+    return c_color(red, green, blue);
 }
 
 std::uint32_t c_color::to_u32() const
