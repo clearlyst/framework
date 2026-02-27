@@ -1,4 +1,5 @@
 #include "globals.hpp"
+#include "gui/helpers/render/wrapped.hpp"
 
 static ID3D11Device* g_pd3dDevice = nullptr;
 static ID3D11DeviceContext* g_pd3dDeviceContext = nullptr;
@@ -32,9 +33,9 @@ int main(int argc, char** argv) {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
 
-    ImGuiIO* io = &ImGui::GetIO();
-	io->IniFilename = nullptr;
-	io->LogFilename = nullptr;
+    /* make singlenton for call that */
+    c_render renderer; 
+    renderer.init();
 
     ImGui::StyleColorsDark();
 
