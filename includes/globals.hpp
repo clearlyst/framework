@@ -3,14 +3,18 @@
 #include <any>
 #include <array>
 #include <cmath>
+#include <deque>
+#include <mutex>
 #include <string>
-#include <sstream>
 #include <vector>
+#include <sstream>
 #include <utility>
 #include <cstdint>
+#include <variant>
 #include <optional>
 #include <algorithm>
 #include <functional>
+#include <shared_mutex>
 #include <unordered_map>
 
 #include <d3d11.h>

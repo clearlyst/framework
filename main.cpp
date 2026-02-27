@@ -76,11 +76,17 @@ int main(int argc, char** argv) {
         ImGui_ImplWin32_NewFrame();
         ImGui::NewFrame();
 
+        ImGui::GetForegroundDrawList()->ChannelsSplit(8);
+        ImGui::GetForegroundDrawList()->ChannelsSetCurrent(0);
+
         ImGui::ShowDemoWindow();
+
+        renderer.draw_cached_data();
+        renderer.submit(text_draw_object_t{ { 50.f, 15.f }, { 255, 255, 255, 255 }, c_color{ 0, 0, 0, 255 }.adjust_alpha( 0.8f ), FONT_MENU_REGULAR,  "Hello, world!", e_text_flags::text_flag_outline });
 
         ImGui::Render();
 
-        const float clear_color_with_alpha[4] = { 0.2f, 0.2f, 0.2f, 1.0f };
+        const float clear_color_with_alpha[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
         g_pd3dDeviceContext->OMSetRenderTargets(1, &g_mainRenderTargetView, nullptr);
         g_pd3dDeviceContext->ClearRenderTargetView(g_mainRenderTargetView, clear_color_with_alpha);
         ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());

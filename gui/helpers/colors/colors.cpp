@@ -78,7 +78,7 @@ c_color c_color::interpolate(const c_color& from, const c_color& to, float t)
 
 c_color c_color::hex_to_rgb(std::string hex) {
     if (hex.empty())
-        return c_color(0, 0, 0);
+        return c_color(0, 0, 0, 0);
 
     unsigned int value = std::stoul(hex[0] == '#' ? hex.substr(1) : hex, nullptr, 16);
 
@@ -88,7 +88,6 @@ c_color c_color::hex_to_rgb(std::string hex) {
         red = (value >> 16) & 0xFF;
         green = (value >> 8) & 0xFF;
         blue = value & 0xFF;
-        alpha = 255;
     }
     else { 
         red = (value >> 24) & 0xFF;
@@ -97,7 +96,7 @@ c_color c_color::hex_to_rgb(std::string hex) {
         alpha = value & 0xFF;
     }
 
-    return c_color(red, green, blue);
+    return c_color(red, green, blue, alpha);
 }
 
 std::uint32_t c_color::to_u32() const
