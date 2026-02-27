@@ -19,7 +19,11 @@ enum e_draw_type {
 enum e_text_flags {
 	text_flag_none = 0,
 	text_flag_dropshadow = 1,
-	text_flag_outline = 2
+	text_flag_outline = 2,
+	text_flag_centered_x = 3,
+	text_flag_centered_y = 4,
+	text_flag_right_align = 5,
+	text_flag_bottom_align = 6
 };
 
 enum e_rect_flags {
