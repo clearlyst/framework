@@ -1,7 +1,14 @@
 #pragma once
 #include <windows.h>
+#include <any>
+#include <array>
+#include <cmath>
 #include <string>
 #include <vector>
+#include <utility>
+#include <cstdint>
+#include <optional>
+#include <algorithm>
 #include <functional>
 
 #include <d3d11.h>
