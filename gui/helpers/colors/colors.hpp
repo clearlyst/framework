@@ -9,6 +9,7 @@ public:
     c_color() = default;
     c_color(std::uint8_t r, std::uint8_t g, std::uint8_t b, std::uint8_t a);
     c_color(int r, int g, int b, int a);
+    c_color(double r_, double g_, double b_, double a_);
     c_color(float r, float g, float b, float);
 
     c_color adjust_alpha(float multiplier) const;

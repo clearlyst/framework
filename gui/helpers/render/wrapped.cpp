@@ -8,8 +8,8 @@ void c_render::init()
 
 	int rasterizer_flags = ImGuiFreeTypeBuilderFlags_ForceAutoHint | ImGuiFreeTypeBuilderFlags_Bitmap;
 
-    fonts[FONT_MENU_REGULAR] = create_from_system(io, "Tahoma", 16.0f, rasterizer_flags);
-    fonts[FONT_MENU_BOLD] = create_from_system(io, "Tahoma Bold", 16.0f, rasterizer_flags);
+    m_fonts[e_font_names::FONT_MENU_REGULAR] = create_from_system(io, "Tahoma", 16.0f, rasterizer_flags);
+    m_fonts[e_font_names::FONT_MENU_BOLD] = create_from_system(io, "Verdana Bold", 16.0f, rasterizer_flags);
 }
 
 void c_render::draw_cached_data(ImDrawList* draw_list)
@@ -32,38 +32,38 @@ void c_render::draw_cached_data(ImDrawList* draw_list)
 
             if constexpr (std::is_same_v<T, text_draw_object_t>)
             {
-                draw_text(draw_list, obj.m_font, obj.m_position, obj.m_text, obj.m_color, obj.m_outline_color, obj.m_draw_flags);
+                this->draw_text(draw_list, obj.m_font, obj.m_position, obj.m_text, obj.m_color, obj.m_outline_color, obj.m_draw_flags);
             }
             else if constexpr (std::is_same_v<T, line_draw_object_t>)
             {
-                draw_line(draw_list, obj.m_start, obj.m_end, obj.m_color, obj.m_thickness);
+                this->draw_line(draw_list, obj.m_start, obj.m_end, obj.m_color, obj.m_thickness);
             }
             else if constexpr (std::is_same_v<T, rect_draw_object_t>)
             {
-                draw_rect(draw_list, obj.m_filled, obj.m_position, obj.m_size, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_thickness, obj.m_corner_rounding_flags, obj.m_outline_flags);
+                this->draw_rect(draw_list, obj.m_filled, obj.m_position, obj.m_size, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_thickness, obj.m_corner_rounding_flags, obj.m_outline_flags);
             }
             else if constexpr (std::is_same_v<T, triangle_draw_object_t>)
             {
-                draw_triangle(draw_list, obj.m_filled, obj.m_first, obj.m_second, obj.m_third, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_thickness, obj.m_corner_rounding_flags, obj.m_outline_flags);
+                this->draw_triangle(draw_list, obj.m_filled, obj.m_first, obj.m_second, obj.m_third, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_thickness, obj.m_corner_rounding_flags, obj.m_outline_flags);
             }
             else if constexpr (std::is_same_v<T, circle_draw_object_t>)
             {
-                draw_cirlce(draw_list, obj.m_filled, obj.m_position, obj.m_color, obj.m_outline_color, obj.m_radius, obj.m_thickness, obj.m_outline_flags);
+                this->draw_cirlce(draw_list, obj.m_filled, obj.m_position, obj.m_color, obj.m_outline_color, obj.m_radius, obj.m_thickness, obj.m_outline_flags);
             }
         }, cmd);
     }
 }
 
-void c_render::split_layers(ImDrawList* draw_list, int index) {
-    draw_list->ChannelsSplit(index);
+void c_render::split_layers(ImDrawList* draw_list, int m_index) {
+    draw_list->ChannelsSplit(m_index);
 }
 
-void c_render::set_layer(ImDrawList* draw_list, int index) {
-    draw_list->ChannelsSetCurrent(index);
+void c_render::set_layer(ImDrawList* draw_list, int m_index) {
+    draw_list->ChannelsSetCurrent(m_index);
 }
 
-void c_render::push_clip(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, bool intersect) {
-    draw_list->PushClipRect(m_position, m_position + m_size, intersect);
+void c_render::push_clip(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, bool m_intersect) {
+    draw_list->PushClipRect(m_position, m_position + m_size, m_intersect);
 }
 
 void c_render::reset_clip(ImDrawList* draw_list) {
@@ -74,34 +74,34 @@ void c_render::pop_clip(ImDrawList* draw_list) {
     draw_list->PopClipRect();
 }
 
-void c_render::submit(text_draw_object_t&& obj)
+void c_render::submit(text_draw_object_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(obj));
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
-void c_render::submit(line_draw_object_t&& obj)
+void c_render::submit(line_draw_object_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(obj));
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
-void c_render::submit(rect_draw_object_t&& obj)
+void c_render::submit(rect_draw_object_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(obj));
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
-void c_render::submit(triangle_draw_object_t&& obj)
+void c_render::submit(triangle_draw_object_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(obj));
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
-void c_render::submit(circle_draw_object_t&& obj)
+void c_render::submit(circle_draw_object_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(obj));
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
 void c_render::draw_line(ImDrawList* draw_list, const c_vector_2d& m_start, const c_vector_2d& m_end, const c_color& m_color, float m_thickness) {
@@ -139,9 +139,9 @@ void c_render::draw_cirlce(ImDrawList* draw_list, bool m_filled, const c_vector_
 
 void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int draw_flags)
 {
-    draw_list->PushTextureID(fonts[m_font]->OwnerAtlas->TexID);
+    draw_list->PushTextureID(m_fonts[m_font]->OwnerAtlas->TexID);
 
-    const auto size = measure_text(m_font, m_text);
+    const auto size = this->measure_text(m_font, m_text);
 
     c_vector_2d position = m_position;
 
@@ -158,7 +158,7 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
         position.m_y -= size.m_y;
 
     if (draw_flags & e_text_flags::text_flag_dropshadow)
-        draw_list->AddText(fonts[m_font], fonts[m_font]->LegacySize, position.add_offset(1.f), m_outline_color.to_u32(), m_text.c_str());
+        draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.add_offset(1.f), m_outline_color.to_u32(), m_text.c_str());
 
     else if (draw_flags & e_text_flags::text_flag_outline) {
         static const std::array<c_vector_2d, 4> offsets = {
@@ -169,18 +169,30 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
         };
 
         for (const auto& offset : offsets) {
-            draw_list->AddText(fonts[m_font], fonts[m_font]->LegacySize, position + offset, m_outline_color.to_u32(), m_text.c_str());
+            draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position + offset, m_outline_color.to_u32(), m_text.c_str());
         }
     }
 
-    draw_list->AddText(fonts[m_font], fonts[m_font]->LegacySize, position, m_color.to_u32(), m_text.c_str());
+    draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position, m_color.to_u32(), m_text.c_str());
 
     draw_list->PopTextureID();
 }
 
+float c_render::get_frame_time() {
+    const auto& io = ImGui::GetIO();
+
+    return io.DeltaTime;
+}
+
+c_vector_2d c_render::get_screen_size() {
+    const auto& io = ImGui::GetIO();
+
+    return { io.DisplaySize.x, io.DisplaySize.y };
+}
+
 c_vector_2d c_render::measure_text(int m_font, const std::string& text)
 {
-    auto size = fonts[m_font]->CalcTextSizeA(fonts[m_font]->LegacySize, FLT_MAX, 0.f, text.c_str());
+    auto size = m_fonts[m_font]->CalcTextSizeA(m_fonts[m_font]->LegacySize, FLT_MAX, 0.f, text.c_str());
 
     return { size.x, size.y };
 }

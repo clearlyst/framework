@@ -1,0 +1,108 @@
+#include "input.hpp"
+#include "enums.hpp"
+
+void c_input::set_cursor(int cursor) {
+    ImGui::SetMouseCursor(cursor);
+}
+
+void c_input::set_can_change_cursor(bool state) {
+    auto& io = ImGui::GetIO();
+
+    if (state) 
+        io.ConfigFlags &= ~ImGuiConfigFlags_NoMouseCursorChange;
+    else
+        io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
+}
+
+float c_input::get_mouse_wheel() {
+    return ImGui::GetIO().MouseWheel;
+}
+
+c_vector_2d c_input::get_mouse_pos() {
+    const auto& io = ImGui::GetIO();
+
+    return { io.MousePos.x, io.MousePos.y };
+}
+
+c_vector_2d c_input::get_mouse_delta() {
+    const auto& io = ImGui::GetIO();
+
+    return { io.MouseDelta.x, io.MouseDelta.y };
+}
+
+bool c_input::is_in_bounds(const c_vector_2d& min, const c_vector_2d& max) {
+    const auto& io = ImGui::GetIO();
+
+    return io.MousePos.x >= min.m_x && io.MousePos.y >= min.m_y && io.MousePos.x <= max.m_x && io.MousePos.y <= max.m_y;
+}
+
+bool c_input::is_mouse_clicked(int key, bool repeat) {
+    return ImGui::IsMouseClicked(key, repeat);
+}
+
+bool c_input::is_mouse_double_clicked(int key) {
+    return ImGui::IsMouseDoubleClicked(key);
+}
+
+bool c_input::is_mouse_down(int key) {
+    return ImGui::IsMouseDown(key);
+}
+
+bool c_input::is_mouse_released(int key) {
+    return ImGui::IsMouseReleased(key);
+}
+
+bool c_input::is_key_pressed(int key, bool repeat) {
+    if (key > 0x06)
+        return ImGui::IsKeyPressed(static_cast<ImGuiKey>(key), repeat);
+
+    switch (key) {
+    case VK_LBUTTON: return is_mouse_clicked(MOUSE_LEFT, repeat);
+    case VK_MBUTTON: return is_mouse_clicked(MOUSE_MIDDLE, repeat);
+    case VK_RBUTTON: return is_mouse_clicked(MOUSE_RIGHT, repeat);
+    case VK_XBUTTON1: return is_mouse_clicked(MOUSE_SIDE1, repeat);
+    case VK_XBUTTON2: return is_mouse_clicked(MOUSE_SIDE2, repeat);
+    }
+
+    return false;
+}
+
+bool c_input::is_key_down(int key) {
+    if (key > 0x06)
+        return ImGui::IsKeyDown(static_cast<ImGuiKey>(key));
+
+    switch (key) {
+    case VK_LBUTTON: return is_mouse_down(MOUSE_LEFT);
+    case VK_MBUTTON: return is_mouse_down(MOUSE_MIDDLE);
+    case VK_RBUTTON: return is_mouse_down(MOUSE_RIGHT);
+    case VK_XBUTTON1: return is_mouse_down(MOUSE_SIDE1);
+    case VK_XBUTTON2: return is_mouse_down(MOUSE_SIDE2);
+    }
+
+    return false;
+}
+
+bool c_input::is_key_released(int key) {
+    if (key > 0x06)
+        return ImGui::IsKeyReleased(static_cast<ImGuiKey>(key));
+
+    switch (key) {
+    case VK_LBUTTON: return is_mouse_released(MOUSE_LEFT);
+    case VK_MBUTTON: return is_mouse_released(MOUSE_MIDDLE);
+    case VK_RBUTTON: return is_mouse_released(MOUSE_RIGHT);
+    case VK_XBUTTON1: return is_mouse_released(MOUSE_SIDE1);
+    case VK_XBUTTON2: return is_mouse_released(MOUSE_SIDE2);
+    }
+
+    return false;
+}
+
+float c_input::get_key_press_length(int key) {
+    return ImGui::GetKeyData(static_cast<ImGuiKey>(key))->DownDuration;
+}
+
+float c_input::get_mouse_click_length(int key) {
+    const auto& io = ImGui::GetIO();
+
+    return io.MouseDownDuration[key];
+}
