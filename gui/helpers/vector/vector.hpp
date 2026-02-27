@@ -11,7 +11,7 @@ public:
 	bool is_zero() const;
 	c_vector_2d add_offset(float offset) const;
 	c_vector_2d remove_offset(float offset) const;
-
+public:
 	c_vector_2d operator+(const c_vector_2d& other) const {
 		return { m_x + other.m_x, m_y + other.m_y };
 	}

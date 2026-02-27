@@ -106,6 +106,7 @@
     <ClCompile Include="gui\elements\window\window.cpp" />
     <ClCompile Include="gui\helpers\animations\animations.cpp" />
     <ClCompile Include="gui\helpers\colors\colors.cpp" />
+    <ClCompile Include="gui\helpers\input\input.cpp" />
     <ClCompile Include="gui\helpers\layout\layout.cpp" />
     <ClCompile Include="gui\helpers\render\wrapped.cpp" />
     <ClCompile Include="gui\helpers\vector\vector.cpp" />
@@ -312,6 +313,8 @@
     <ClInclude Include="gui\elements\window\window.hpp" />
     <ClInclude Include="gui\helpers\animations\animations.hpp" />
     <ClInclude Include="gui\helpers\colors\colors.hpp" />
+    <ClInclude Include="gui\helpers\input\enums.hpp" />
+    <ClInclude Include="gui\helpers\input\input.hpp" />
     <ClInclude Include="gui\helpers\layout\include.h" />
     <ClInclude Include="gui\helpers\layout\layout.hpp" />
     <ClInclude Include="gui\helpers\render\enums.hpp" />

@@ -10,6 +10,14 @@ c_color::c_color(int r_, int g_, int b_, int a_)
     a = static_cast<std::uint8_t>(std::clamp(a_, 0, 255));
 }
 
+c_color::c_color(double r_, double g_, double b_, double a_)
+{
+    r = static_cast<std::uint8_t>(std::clamp(r_, 0.0, 255.0));
+    g = static_cast<std::uint8_t>(std::clamp(g_,  0.0, 255.0));
+    b = static_cast<std::uint8_t>(std::clamp(b_,  0.0, 255.0));
+    a = static_cast<std::uint8_t>(std::clamp(a_,  0.0, 255.0));
+}
+
 c_color::c_color(float r_, float g_, float b_, float a_)
 {
     r = static_cast<std::uint8_t>(std::clamp(r_, 0.0f, 1.0f) * 255.f);
@@ -58,22 +66,11 @@ c_color c_color::hsba(float hue, float saturation, float brightness, float alpha
     return c_color(r_, g_, b_, alpha);
 }
 
-c_color c_color::interpolate(const c_color& from, const c_color& to, float t)
+c_color c_color::interpolate(const c_color& from, const c_color& to, float time)
 {
-    t = std::clamp(t, 0.0f, 1.0f);
+    time = std::clamp(time, 0.0f, 1.0f);
 
-    /* make another file math.h */
-    auto lerp = [](std::uint8_t a, std::uint8_t b, float t_val)
-    {
-         return static_cast<std::uint8_t>(a + (b - a) * t_val);
-    };
-
-    return c_color(
-        lerp(from.r, to.r, t),
-        lerp(from.g, to.g, t),
-        lerp(from.b, to.b, t),
-        lerp(from.a, to.a, t)
-    );
+    return c_color(std::lerp(from.r, to.r, time), std::lerp(from.g, to.g, time), std::lerp(from.b, to.b, time), std::lerp(from.a, to.a, time));
 }
 
 c_color c_color::hex_to_rgb(std::string hex) {
@@ -82,7 +79,7 @@ c_color c_color::hex_to_rgb(std::string hex) {
 
     unsigned int value = std::stoul(hex[0] == '#' ? hex.substr(1) : hex, nullptr, 16);
 
-    int red, green, blue, alpha;
+    int red, green, blue, alpha = {};
 
     if (hex.length() <= 7) { 
         red = (value >> 16) & 0xFF;

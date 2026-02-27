@@ -1,0 +1,22 @@
+#pragma once
+
+enum e_mouse_button {
+    MOUSE_LEFT,
+    MOUSE_RIGHT,
+    MOUSE_MIDDLE,
+    MOUSE_SIDE1,
+    MOUSE_SIDE2,
+};
+
+enum e_mouse_cursor {
+    CURSOR_NONE = -1,
+    CURSOR_ARROW = 0,
+    CURSOR_TEXT_INPUT,
+    CURSOR_RESIZE_ALL,
+    CURSOR_RESIZE_NS,
+    CURSOR_RESIZE_EW,
+    CURSOR_RESIZE_NESW,
+    CURSOR_RESIZE_NWSE,
+    CURSOR_HAND,
+    CURSOR_NOT_ALLOWED,
+};

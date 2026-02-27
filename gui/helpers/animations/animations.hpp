@@ -24,7 +24,6 @@ public:
     };
 
 public:
-
     c_animation_controller_t() = default;
     ~c_animation_controller_t() = default;
 
@@ -66,22 +65,6 @@ public:
         default:
             return t;
         }
-    }
-
-    /* make another file math.h */
-    static float lerp(float a, float b, float t) {
-        return a + (b - a) * t;
-    }
-
-    /* make another file math.h */
-    static float smooth_lerp(float a, float b, float t) {
-        float smooth = t * t * (3.f - 2.f * t);
-        return a + smooth * (b - a);
-    }
-
-    /* make another file math.h */
-    static float min_delta_time(float scale = 1.f) {
-        return (1.f / 0.2f) * 0.010f * scale;
     }
 
 private:
