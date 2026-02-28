@@ -2,14 +2,14 @@
 
 void c_render::init()
 {
-    ImGuiIO* io = &ImGui::GetIO();
-    io->IniFilename = nullptr;
-    io->LogFilename = nullptr;
+    auto& io = ImGui::GetIO();
+    io.IniFilename = nullptr;
+    io.LogFilename = nullptr;
 
 	int rasterizer_flags = ImGuiFreeTypeBuilderFlags_ForceAutoHint | ImGuiFreeTypeBuilderFlags_Bitmap;
 
-    m_fonts[e_font_names::FONT_MENU_REGULAR] = create_from_system(io, "Tahoma", 16.0f, rasterizer_flags);
-    m_fonts[e_font_names::FONT_MENU_BOLD] = create_from_system(io, "Verdana Bold", 16.0f, rasterizer_flags);
+    m_fonts[e_font_names::font_name_regular] = create_from_system(&io, "Tahoma", 16.0f, rasterizer_flags);
+    m_fonts[e_font_names::font_name_bold] = create_from_system(&io, "Verdana Bold", 16.0f, rasterizer_flags);
 }
 
 void c_render::draw_cached_data(ImDrawList* draw_list)
@@ -104,24 +104,31 @@ void c_render::submit(circle_draw_object_t&& m_object)
     m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
-void c_render::draw_line(ImDrawList* draw_list, const c_vector_2d& m_start, const c_vector_2d& m_end, const c_color& m_color, float m_thickness) {
+void c_render::draw_line(ImDrawList* draw_list, const c_vector_2d& m_start, const c_vector_2d& m_end, const c_color& m_color, float m_thickness)
+{
     draw_list->AddLine(m_start, m_end, m_color.to_u32(), m_thickness);
 }
 
-void c_render::draw_rect(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_outline_flags) {
+void c_render::draw_rect(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_outline_flags)
+{
     if (m_filled)
-        draw_list->AddRectFilled(m_position, m_position + m_size, m_color.to_u32(), m_rounding, m_corner_rounding_flags);
+        draw_list->AddRectFilled(m_position, m_position.add(m_size), m_color.to_u32(), m_rounding, m_corner_rounding_flags);
     else 
-        draw_list->AddRect(m_position, m_position + m_size, m_color.to_u32(), m_rounding, m_corner_rounding_flags, m_thickness);
+        draw_list->AddRect(m_position, m_position.add(m_size), m_color.to_u32(), m_rounding, m_corner_rounding_flags, m_thickness);
 
-    if (m_outline_flags & e_rect_flags::rect_flag_inner_outline)
-        draw_list->AddRect(m_position.add_offset(1.f), c_vector_2d{m_position.m_y + m_size.m_y}.remove_offset(1.f), m_outline_color.to_u32());
-
-    if (m_outline_flags & e_rect_flags::rect_flag_outer_outline)
-        draw_list->AddRect(m_position.remove_offset(1.f), c_vector_2d{m_position.m_y + m_size.m_y}.add_offset(1.f), m_outline_color.to_u32());
+    if (m_outline_flags & e_rect_outline_flags::rect_flag_all_outline)
+    {
+        draw_list->AddRect(m_position.add(1.f), m_position.add(m_size).remove(1.f), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags);
+        draw_list->AddRect(m_position.remove(1.f), m_position.add(m_size).add(1.f), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags);
+    }
+    else if (m_outline_flags & e_rect_outline_flags::rect_flag_inner_outline)
+        draw_list->AddRect(m_position.add(1.f), m_position.add(m_size).remove(1.f), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags);
+    else if (m_outline_flags & e_rect_outline_flags::rect_flag_outer_outline)
+        draw_list->AddRect(m_position.remove(1.f), m_position.add(m_size).add(1.f), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags);
 }
 
-void c_render::draw_triangle(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_outline_flags) {
+void c_render::draw_triangle(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_outline_flags)
+{
     /* make outline, thickness, rounding for shape */
     if (m_filled)
         draw_list->AddTriangleFilled(m_first, m_second, m_third, m_color.to_u32());
@@ -129,7 +136,8 @@ void c_render::draw_triangle(ImDrawList* draw_list, bool m_filled, const c_vecto
         draw_list->AddTriangle(m_first, m_second, m_third, m_color.to_u32());
 }
 
-void c_render::draw_cirlce(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, float m_thickness, int m_outline_flags) {
+void c_render::draw_cirlce(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, float m_thickness, int m_outline_flags)
+{
     /* make outline, thickness for shape */
     if (m_filled)
         draw_list->AddCircleFilled(m_position, m_radius, m_color.to_u32());
@@ -141,7 +149,7 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
 {
     draw_list->PushTextureID(m_fonts[m_font]->OwnerAtlas->TexID);
 
-    const auto size = this->measure_text(m_font, m_text);
+    const auto size = measure_text(m_font, m_text);
 
     c_vector_2d position = m_position;
 
@@ -158,8 +166,7 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
         position.m_y -= size.m_y;
 
     if (draw_flags & e_text_flags::text_flag_dropshadow)
-        draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.add_offset(1.f), m_outline_color.to_u32(), m_text.c_str());
-
+        draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.add(1.f), m_outline_color.to_u32(), m_text.c_str());
     else if (draw_flags & e_text_flags::text_flag_outline) {
         static const std::array<c_vector_2d, 4> offsets = {
             c_vector_2d{ -1, 0 },
@@ -169,7 +176,7 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
         };
 
         for (const auto& offset : offsets) {
-            draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position + offset, m_outline_color.to_u32(), m_text.c_str());
+            draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.add(offset), m_outline_color.to_u32(), m_text.c_str());
         }
     }
 

@@ -1,29 +1,29 @@
 #include "colors.hpp"
 
-c_color::c_color(std::uint8_t r_, std::uint8_t g_, std::uint8_t b_, std::uint8_t a_) : r(r_), g(g_), b(b_), a(a_) { }
+c_color::c_color(std::uint32_t r_, std::uint32_t g_, std::uint32_t b_, std::uint32_t a_) : r(r_), g(g_), b(b_), a(a_) { }
 
 c_color::c_color(int r_, int g_, int b_, int a_)
 {
-    r = static_cast<std::uint8_t>(std::clamp(r_, 0, 255));
-    g = static_cast<std::uint8_t>(std::clamp(g_, 0, 255));
-    b = static_cast<std::uint8_t>(std::clamp(b_, 0, 255));
-    a = static_cast<std::uint8_t>(std::clamp(a_, 0, 255));
+    r = static_cast<std::uint32_t>(std::clamp(r_, 0, 255));
+    g = static_cast<std::uint32_t>(std::clamp(g_, 0, 255));
+    b = static_cast<std::uint32_t>(std::clamp(b_, 0, 255));
+    a = static_cast<std::uint32_t>(std::clamp(a_, 0, 255));
 }
 
 c_color::c_color(double r_, double g_, double b_, double a_)
 {
-    r = static_cast<std::uint8_t>(std::clamp(r_, 0.0, 255.0));
-    g = static_cast<std::uint8_t>(std::clamp(g_,  0.0, 255.0));
-    b = static_cast<std::uint8_t>(std::clamp(b_,  0.0, 255.0));
-    a = static_cast<std::uint8_t>(std::clamp(a_,  0.0, 255.0));
+    r = static_cast<std::uint32_t>(std::clamp(r_, 0.0, 255.0));
+    g = static_cast<std::uint32_t>(std::clamp(g_,  0.0, 255.0));
+    b = static_cast<std::uint32_t>(std::clamp(b_,  0.0, 255.0));
+    a = static_cast<std::uint32_t>(std::clamp(a_,  0.0, 255.0));
 }
 
 c_color::c_color(float r_, float g_, float b_, float a_)
 {
-    r = static_cast<std::uint8_t>(std::clamp(r_, 0.0f, 1.0f) * 255.f);
-    g = static_cast<std::uint8_t>(std::clamp(g_, 0.0f, 1.0f) * 255.f);
-    b = static_cast<std::uint8_t>(std::clamp(b_, 0.0f, 1.0f) * 255.f);
-    a = static_cast<std::uint8_t>(std::clamp(a_, 0.0f, 1.0f) * 255.f);
+    r = static_cast<std::uint32_t>(std::clamp(r_, 0.0f, 1.0f) * 255.f);
+    g = static_cast<std::uint32_t>(std::clamp(g_, 0.0f, 1.0f) * 255.f);
+    b = static_cast<std::uint32_t>(std::clamp(b_, 0.0f, 1.0f) * 255.f);
+    a = static_cast<std::uint32_t>(std::clamp(a_, 0.0f, 1.0f) * 255.f);
 }
 
 c_color c_color::adjust_alpha(float multiplier) const
@@ -31,7 +31,7 @@ c_color c_color::adjust_alpha(float multiplier) const
     multiplier = std::clamp(multiplier, 0.0f, 1.0f);
 
     c_color result = *this;
-    result.a = static_cast<std::uint8_t>(a * multiplier);
+    result.a = a * multiplier;
 
     return result;
 }
@@ -73,7 +73,7 @@ c_color c_color::interpolate(const c_color& from, const c_color& to, float time)
     return c_color(std::lerp(from.r, to.r, time), std::lerp(from.g, to.g, time), std::lerp(from.b, to.b, time), std::lerp(from.a, to.a, time));
 }
 
-c_color c_color::hex_to_rgb(std::string hex) {
+c_color c_color::hex_to_rgb(const std::string hex) {
     if (hex.empty())
         return c_color(0, 0, 0, 0);
 
@@ -98,5 +98,5 @@ c_color c_color::hex_to_rgb(std::string hex) {
 
 std::uint32_t c_color::to_u32() const
 {
-    return (static_cast<std::uint32_t>(a) << 24) | (static_cast<std::uint32_t>(r) << 16) | (static_cast<std::uint32_t>(g) << 8) | static_cast<std::uint32_t>(b);
+    return (r | g << 8 | b << 16 | a << 24);
 }

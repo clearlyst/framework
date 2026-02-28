@@ -312,6 +312,7 @@
     <ClInclude Include="gui\elements\textinput\textinput.hpp" />
     <ClInclude Include="gui\elements\window\window.hpp" />
     <ClInclude Include="gui\helpers\animations\animations.hpp" />
+    <ClInclude Include="gui\helpers\animations\enums.hpp" />
     <ClInclude Include="gui\helpers\colors\colors.hpp" />
     <ClInclude Include="gui\helpers\input\enums.hpp" />
     <ClInclude Include="gui\helpers\input\input.hpp" />
