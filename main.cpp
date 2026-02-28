@@ -82,8 +82,11 @@ int main(int argc, char** argv) {
 
 		renderer.split_layers(draw_list, 8);
         renderer.set_layer(draw_list, 1);
+
+        renderer.submit(text_draw_object_t{ { 60.f, 15.f }, { 255, 255, 255, 255 }, c_color{ 0, 0, 0, 255 }.adjust_alpha( 0.6f ), e_font_names::font_name_regular,  "Hello, world!", e_text_flags::text_flag_outline });
+        renderer.submit(rect_draw_object_t{ { 200.f, 200.f }, { 250.f, 250.f }, c_color{ 255, 128, 0, 255 }, c_color{ 0, 0, 0, 255 }, false, 5.f, 1.0f, e_rect_round_flags::rect_flag_round_corners_top, e_rect_outline_flags::rect_flag_inner_outline });
+        
         renderer.draw_cached_data(draw_list);
-        renderer.submit(text_draw_object_t{ { 50.f, 15.f }, { 255, 255, 255, 255 }, c_color{ 0, 0, 0, 255 }.adjust_alpha( 0.8f ), FONT_MENU_REGULAR,  "Hello, world!", e_text_flags::text_flag_outline });
 
         ImGui::Render();
 

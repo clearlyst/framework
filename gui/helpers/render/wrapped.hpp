@@ -29,7 +29,7 @@ public:
 	void submit(triangle_draw_object_t&& m_object);
 	void submit(circle_draw_object_t&& m_object);
 private:
-	std::array<ImFont*, e_font_names::FONT_MAX> m_fonts;
+	std::array<ImFont*, e_font_names::font_counter> m_fonts;
 	std::deque<draw_command_t> m_thread_safe_draw_data;
 	std::shared_mutex m_mutex;
 private:

@@ -1,16 +1,8 @@
 #include "globals.hpp"
+#include "enums.hpp"
 
 class c_animation_controller_t {
 public:
-
-    enum class ease_type {
-        in_circ,
-        out_circ,
-        in_out_circ,
-        in_quad,
-        out_quad,
-        in_out_quad
-    };
 
     struct anim_context_t {
         float value = 0.f;
@@ -40,33 +32,32 @@ public:
         animations.clear();
     }
 
-    static float ease(ease_type type, float t) {
+    static float ease(e_ease_type type, float t) {
         t = std::clamp(t, 0.f, 1.f);
 
         switch (type) {
-        case ease_type::in_circ:
+        case e_ease_type::in_circular:
             return 1.f - std::sqrt(1.f - t * t);
 
-        case ease_type::out_circ:
+        case e_ease_type::out_circular:
             return std::sqrt(1.f - (t - 1.f) * (t - 1.f));
 
-        case ease_type::in_out_circ:
+        case e_ease_type::in_out_circular:
             return t < 0.5f ? (1.f - std::sqrt(1.f - (2.f * t) * (2.f * t))) * 0.5f : (std::sqrt(1.f - std::pow(-2.f * t + 2.f, 2.f)) + 1.f) * 0.5f;
 
-        case ease_type::in_quad:
+        case e_ease_type::in_quadratic:
             return t * t;
 
-        case ease_type::out_quad:
+        case e_ease_type::out_quadratic:
             return 1.f - (1.f - t) * (1.f - t);
 
-        case ease_type::in_out_quad:
+        case e_ease_type::in_out_quadratic:
             return t < 0.5f ? 2.f * t * t : 1.f - std::pow(-2.f * t + 2.f, 2.f) * 0.5f;
 
         default:
             return t;
         }
     }
-
 private:
     uint32_t make_hash(const std::string& id) const {
         return static_cast<uint32_t>(std::hash<std::string>{}(id + current_child));
