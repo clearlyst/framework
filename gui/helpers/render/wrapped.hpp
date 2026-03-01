@@ -3,7 +3,18 @@
 #include "enums.hpp"
 #include "objects.hpp"
 
-using draw_command_t = std::variant<text_draw_object_t, line_draw_object_t, rect_draw_object_t, triangle_draw_object_t, circle_draw_object_t>;
+using draw_command_t = std::variant<
+	text_draw_object_t,
+	line_draw_object_t,
+	polyline_draw_object_t,
+	rect_draw_object_t,
+	rect_filled_draw_object_t,
+	multi_rect_filled_draw_object_t,
+	triangle_draw_object_t,
+	triangle_filled_draw_object_t,
+	circle_draw_object_t,
+	circle_filled_draw_object_t
+>;
 
 class c_render
 {
@@ -25,6 +36,7 @@ public:
 public:
 	void submit(text_draw_object_t&& m_object);
 	void submit(line_draw_object_t&& m_object);
+	void submit(polyline_draw_object_t&& m_object);
 	void submit(rect_draw_object_t&& m_object);
 	void submit(triangle_draw_object_t&& m_object);
 	void submit(circle_draw_object_t&& m_object);
@@ -34,10 +46,15 @@ private:
 	std::shared_mutex m_mutex;
 private:
 	void draw_line(ImDrawList* draw_list, const c_vector_2d& m_start, const c_vector_2d& m_end, const c_color& m_color, float m_thickness);
-	void draw_rect(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_outline_flags);
-	void draw_triangle(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_outline_flags);
-	void draw_cirlce(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, float m_thickness, int m_outline_flags);
-	void draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int draw_flags);
+	void draw_polyline(ImDrawList* draw_list, const c_vector_2d* m_position, long long m_points, const c_color& m_color, int m_anti_aliasing_flags, float m_thickness);
+	void draw_rect(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_draw_flags);
+	void draw_filled_rect(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, int m_draw_flags, bool m_outline);
+	void draw_filled_rect_multicolor(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_start_color, const c_color& m_end_color, const c_color& m_outline_color, int m_draw_flags, bool m_outline);
+	void draw_triangle(ImDrawList* draw_list, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, float m_thickness, bool m_outline);
+	void draw_filled_triangle(ImDrawList* draw_list, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, bool m_outline);
+	void draw_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, float m_thickness, bool m_outline);
+	void draw_filled_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, bool m_outline);
+	void draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int m_draw_flags);
 private:
 	c_vector_2d measure_text(int m_font, const std::string& text);
 private:

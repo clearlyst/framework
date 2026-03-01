@@ -13,16 +13,5 @@ public:
 	c_vector_2d remove(float offset) const;
 	c_vector_2d add(c_vector_2d offset) const;
 	c_vector_2d remove(c_vector_2d offset) const;
-public:
-	c_vector_2d operator+(const c_vector_2d& other) const {
-		return { m_x + other.m_x, m_y + other.m_y };
-	}
-
-	c_vector_2d operator-(const c_vector_2d& other) const {
-		return { m_x - other.m_x, m_y - other.m_y };
-	}
-
-	operator ImVec2() const {
-		return ImVec2(m_x, m_y);
-	}
+	ImVec2 to_ImVec2() const;
 };
