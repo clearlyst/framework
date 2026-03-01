@@ -94,3 +94,25 @@ struct circle_filled_draw_object_t {
 	unsigned int m_number_segments = {};
 	bool m_outline = {};
 };
+
+struct texture_draw_object_t {
+	unsigned int m_texture = {};
+	c_vector_2d m_position = {};
+	c_vector_2d m_size = {};
+	c_color m_color = {};
+	c_color m_outline_color = {};
+	float m_rounding = {};
+	bool m_outline = {};
+};
+
+struct texture_rounded_draw_object_t {
+	unsigned int m_texture = {};
+	c_vector_2d m_position = {};
+	c_vector_2d m_size = {};
+	c_color m_color = {};
+	c_color m_outline_color = {};
+	float m_rounding = {};
+	unsigned int m_draw_flags = {};
+	unsigned int m_corner_rounding_flags = {};
+	bool m_outline = {};
+};

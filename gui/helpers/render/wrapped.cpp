@@ -70,6 +70,14 @@ void c_render::draw_cached_data(ImDrawList* draw_list)
             {
                 draw_filled_circle(draw_list, obj.m_position, obj.m_color, obj.m_outline_color, obj.m_radius, obj.m_number_segments, obj.m_outline);
             }
+            else if constexpr (std::is_same_v<T, texture_draw_object_t>)
+            {
+                draw_image(draw_list, obj.m_texture, obj.m_position, obj.m_size, obj.m_color, obj.m_outline_color, obj.m_outline);
+            }
+            else if constexpr (std::is_same_v<T, texture_rounded_draw_object_t>)
+            {
+                draw_image_rounded(draw_list, obj.m_texture, obj.m_position, obj.m_size, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_corner_rounding_flags, obj.m_outline);
+            }
         }, cmd);
     }
 }
@@ -210,6 +218,22 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
     }
 
     draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.to_ImVec2(), m_color.to_u32(), m_text.c_str());
+}
+
+void c_render::draw_image(ImDrawList* draw_list, int m_texture, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, bool m_outline)
+{
+    draw_list->AddImage(m_textures[m_texture], m_position.to_ImVec2(), m_position.add(m_size).to_ImVec2(), { 0.0f, 0.0f }, { 1.0f, 1.0f }, m_color.to_u32());
+
+    if (m_outline)
+        draw_list->AddRect(m_position.add(1.f).to_ImVec2(), m_position.add(m_size).remove(1.f).to_ImVec2(), m_outline_color.to_u32(), 0.0f, 0.0f, 1.0f);
+}
+
+void c_render::draw_image_rounded(ImDrawList* draw_list, int m_texture, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, int m_corner_rounding_flags, bool m_outline)
+{
+    draw_list->AddImageRounded(m_textures[m_texture], m_position.to_ImVec2(), m_position.add(m_size).to_ImVec2(), { 0.0f, 0.0f }, { 1.0f, 1.0f }, m_color.to_u32(), m_rounding, m_corner_rounding_flags);
+
+    if (m_outline)
+        draw_list->AddRect(m_position.remove(1.f).to_ImVec2(), m_position.add(m_size).add(1.f).to_ImVec2(), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags, 1.0f);
 }
 
 float c_render::get_frame_time() {

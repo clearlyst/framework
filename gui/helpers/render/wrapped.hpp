@@ -13,7 +13,9 @@ using draw_command_t = std::variant<
 	triangle_draw_object_t,
 	triangle_filled_draw_object_t,
 	circle_draw_object_t,
-	circle_filled_draw_object_t
+	circle_filled_draw_object_t,
+	texture_draw_object_t,
+	texture_rounded_draw_object_t
 >;
 
 class c_render
@@ -37,6 +39,7 @@ public:
 	c_vector_2d get_screen_size();
 private:
 	std::array<ImFont*, e_font_names::font_counter> m_fonts;
+	std::array<ID3D11Texture2D*, e_texture_names::texture_counter> m_textures;
 	std::deque<draw_command_t> m_thread_safe_draw_data;
 	std::shared_mutex m_mutex;
 private:
@@ -50,6 +53,8 @@ private:
 	void draw_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, float m_thickness, int m_number_segments, bool m_outline);
 	void draw_filled_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, bool m_outline);
 	void draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int m_draw_flags);
+	void draw_image(ImDrawList* draw_list, int m_texture, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, bool m_outline);
+	void draw_image_rounded(ImDrawList* draw_list, int m_texture, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, int m_corner_rounding_flags, bool m_outline);
 private:
 	c_vector_2d measure_text(int m_font, const std::string& text);
 private:

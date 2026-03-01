@@ -50,3 +50,9 @@ enum e_filled_rect_multicolor_flags {
 	rect_multicolor_vertical = 1 << 0,
 	rect_multicolor_horizontal = 1 << 1
 };
+
+enum e_texture_names {
+	texture_logo = 0,
+	texture_icons = 1,
+	texture_counter
+};
