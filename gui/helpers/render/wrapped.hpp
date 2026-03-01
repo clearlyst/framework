@@ -38,8 +38,12 @@ public:
 	void submit(line_draw_object_t&& m_object);
 	void submit(polyline_draw_object_t&& m_object);
 	void submit(rect_draw_object_t&& m_object);
+	void submit(rect_filled_draw_object_t&& m_object);
+	void submit(multi_rect_filled_draw_object_t&& m_object);
 	void submit(triangle_draw_object_t&& m_object);
+	void submit(triangle_filled_draw_object_t&& m_object);
 	void submit(circle_draw_object_t&& m_object);
+	void submit(circle_filled_draw_object_t&& m_object);
 private:
 	std::array<ImFont*, e_font_names::font_counter> m_fonts;
 	std::deque<draw_command_t> m_thread_safe_draw_data;
@@ -52,7 +56,7 @@ private:
 	void draw_filled_rect_multicolor(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_start_color, const c_color& m_end_color, const c_color& m_outline_color, int m_draw_flags, bool m_outline);
 	void draw_triangle(ImDrawList* draw_list, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, float m_thickness, bool m_outline);
 	void draw_filled_triangle(ImDrawList* draw_list, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, bool m_outline);
-	void draw_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, float m_thickness, bool m_outline);
+	void draw_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, float m_thickness, int m_number_segments, bool m_outline);
 	void draw_filled_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, bool m_outline);
 	void draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int m_draw_flags);
 private:

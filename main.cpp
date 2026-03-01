@@ -77,12 +77,14 @@ int main(int argc, char** argv) {
 
         ImGui::ShowDemoWindow();
 
-		auto draw_list = ImGui::GetForegroundDrawList();
+        auto draw_list = ImGui::GetForegroundDrawList();
 
-		renderer.split_layers(draw_list, 8);
+        renderer.split_layers(draw_list, 8);
         renderer.set_layer(draw_list, 1);
 
         renderer.draw_cached_data(draw_list);
+
+        renderer.submit(text_draw_object_t{ { 5.f, 5.f }, { 255, 255, 255, 255 }, { 0, 0, 0, 255 }, e_font_names::font_name_regular,  "Hello, world!", e_text_flags::text_flag_outline });
 
         ImGui::Render();
 

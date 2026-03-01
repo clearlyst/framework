@@ -118,13 +118,37 @@ void c_render::submit(rect_draw_object_t&& m_object)
     m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
+void c_render::submit(rect_filled_draw_object_t&& m_object)
+{
+    std::unique_lock lock(m_mutex);
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
+}
+
+void c_render::submit(multi_rect_filled_draw_object_t&& m_object)
+{
+    std::unique_lock lock(m_mutex);
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
+}
+
 void c_render::submit(triangle_draw_object_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
     m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
+void c_render::submit(triangle_filled_draw_object_t&& m_object)
+{
+    std::unique_lock lock(m_mutex);
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
+}
+
 void c_render::submit(circle_draw_object_t&& m_object)
+{
+    std::unique_lock lock(m_mutex);
+    m_thread_safe_draw_data.emplace_back(std::move(m_object));
+}
+
+void c_render::submit(circle_filled_draw_object_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
     m_thread_safe_draw_data.emplace_back(std::move(m_object));
@@ -176,38 +200,34 @@ void c_render::draw_filled_rect_multicolor(ImDrawList* draw_list, const c_vector
 
 void c_render::draw_triangle(ImDrawList* draw_list, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, float m_thickness, bool m_outline)
 {
-    // add outline
-    draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_color.to_u32(), m_thickness);
-    
     if (m_outline)
-        draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_color.to_u32(), 1.0f);
+        draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_outline_color.to_u32(), m_thickness + 1.0f);
+
+    draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_color.to_u32(), m_thickness);
 }
 
 void c_render::draw_filled_triangle(ImDrawList* draw_list, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, bool m_outline)
 {
-    // add outline
-    draw_list->AddTriangleFilled(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_color.to_u32());
-
     if (m_outline)
-        draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_outline_color.to_u32(), 1.0f);
+        draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_outline_color.to_u32(), 2.0f);
+
+    draw_list->AddTriangleFilled(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_color.to_u32());
 }
 
-void c_render::draw_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, float m_thickness, bool m_outline)
+void c_render::draw_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, float m_thickness, int m_number_segments, bool m_outline)
 {
-    // add outline
-    draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments);
-
     if (m_outline)
-        draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments, 1.0f);
+        draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_outline_color.to_u32(), m_number_segments, m_thickness + 1.0f);
+
+    draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments, m_thickness);
 }
 
 void c_render::draw_filled_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, bool m_outline)
 {
-    // add outline
-    draw_list->AddCircleFilled(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments);
-
     if (m_outline)
-        draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments, 1.0f);
+        draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_outline_color.to_u32(), m_number_segments, 2.0f);
+
+    draw_list->AddCircleFilled(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments);
 }
 
 void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int m_draw_flags)
