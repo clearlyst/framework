@@ -138,7 +138,7 @@ void c_render::draw_filled_rect(ImDrawList* draw_list,const c_vector_2d& m_posit
     draw_list->AddRectFilled(m_position.to_ImVec2(), m_position.add(m_size).to_ImVec2(), m_color.to_u32(), m_rounding, m_draw_flags);
     
     if (m_outline)
-        draw_list->AddRect(m_position.add(1.f).to_ImVec2(), m_position.add(m_size).remove(1.f).to_ImVec2(), m_outline_color.to_u32(), m_rounding, m_draw_flags, 1.0f);
+        draw_list->AddRect(m_position.remove(1.f).to_ImVec2(), m_position.add(m_size).add(1.f).to_ImVec2(), m_outline_color.to_u32(), m_rounding, m_draw_flags, 1.0f);
 }
 
 void c_render::draw_filled_rect_multicolor(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_start_color, const c_color& m_end_color, const c_color& m_outline_color, int m_draw_flags, bool m_outline)

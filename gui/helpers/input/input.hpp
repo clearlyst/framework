@@ -1,5 +1,6 @@
 #pragma once
 #include "../vector/vector.hpp"
+#include "enums.hpp"
 
 class c_input
 {

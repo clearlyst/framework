@@ -44,7 +44,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)gui\helpers\colors;$(SolutionDir)gui\helpers\vector;$(SolutionDir)gui\helpers\render;$(SolutionDir)includes\;$(SolutionDir)depends\imgui;$(SolutionDir)\depends\freetype;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)gui\helpers\input;$(SolutionDir)gui\helpers\layout;$(SolutionDir)gui\helpers\colors;$(SolutionDir)gui\helpers\vector;$(SolutionDir)gui\helpers\render;$(SolutionDir)includes\;$(SolutionDir)depends\imgui;$(SolutionDir)\depends\freetype;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)depends\directx\library\x64;$(SolutionDir)depends\freetype\library;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
     <OutDir>$(SolutionDir)output\$(Configuration)\</OutDir>
     <IntDir>$(ShortProjectName)\temp\$(Configuration)\</IntDir>
@@ -310,6 +310,7 @@
     <ClInclude Include="gui\elements\slider\slider.hpp" />
     <ClInclude Include="gui\elements\tab\tab.hpp" />
     <ClInclude Include="gui\elements\textinput\textinput.hpp" />
+    <ClInclude Include="gui\elements\window\style.hpp" />
     <ClInclude Include="gui\elements\window\window.hpp" />
     <ClInclude Include="gui\helpers\animations\animations.hpp" />
     <ClInclude Include="gui\helpers\animations\enums.hpp" />

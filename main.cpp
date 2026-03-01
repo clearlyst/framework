@@ -1,5 +1,6 @@
 #include "globals.hpp"
 #include "gui/helpers/render/wrapped.hpp"
+#include "interfaces/ui.hpp"
 
 static ID3D11Device* g_pd3dDevice = nullptr;
 static ID3D11DeviceContext* g_pd3dDeviceContext = nullptr;
@@ -32,9 +33,8 @@ int main(int argc, char** argv) {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
 
-    /* make singlenton for call that */
-    c_render renderer; 
-    renderer.init();
+    c_ui ui;
+    ui.init();
 
     ImGui::StyleColorsDark();
 
@@ -75,16 +75,15 @@ int main(int argc, char** argv) {
         ImGui_ImplWin32_NewFrame();
         ImGui::NewFrame();
 
+        ui.frame();
+
         ImGui::ShowDemoWindow();
 
         auto draw_list = ImGui::GetForegroundDrawList();
 
-        renderer.split_layers(draw_list, 8);
-        renderer.set_layer(draw_list, 1);
-
-        renderer.draw_cached_data(draw_list);
-
-        renderer.draw_element(text_draw_object_t{ { 5.f, 0.f }, { 255, 255, 255, 255 }, { 0, 0, 0, 255 }, e_font_names::font_name_regular,  "Hello, world!", e_text_flags::text_flag_outline });
+        ui.is_render().split_layers(draw_list, 8);
+        ui.is_render().set_layer(draw_list, 1);
+        ui.is_render().draw_cached_data(draw_list);
 
         ImGui::Render();
 

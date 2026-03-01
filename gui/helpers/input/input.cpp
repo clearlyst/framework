@@ -1,5 +1,4 @@
 #include "input.hpp"
-#include "enums.hpp"
 
 void c_input::set_cursor(int cursor) {
     ImGui::SetMouseCursor(cursor);
@@ -59,11 +58,11 @@ bool c_input::is_key_pressed(int key, bool repeat) {
         return ImGui::IsKeyPressed(static_cast<ImGuiKey>(key), repeat);
 
     switch (key) {
-        case VK_LBUTTON: return is_mouse_clicked(MOUSE_LEFT, repeat);
-        case VK_MBUTTON: return is_mouse_clicked(MOUSE_MIDDLE, repeat);
-        case VK_RBUTTON: return is_mouse_clicked(MOUSE_RIGHT, repeat);
-        case VK_XBUTTON1: return is_mouse_clicked(MOUSE_SIDE1, repeat);
-        case VK_XBUTTON2: return is_mouse_clicked(MOUSE_SIDE2, repeat);
+        case VK_LBUTTON: return is_mouse_clicked(e_mouse_button::mouse_button_left, repeat);
+        case VK_MBUTTON: return is_mouse_clicked(e_mouse_button::mouse_button_middle, repeat);
+        case VK_RBUTTON: return is_mouse_clicked(e_mouse_button::mouse_button_right, repeat);
+        case VK_XBUTTON1: return is_mouse_clicked(e_mouse_button::mouse_button_side_1);
+        case VK_XBUTTON2: return is_mouse_clicked(e_mouse_button::mouse_button_side_2);
     }
 
     return false;
@@ -74,11 +73,11 @@ bool c_input::is_key_down(int key) {
         return ImGui::IsKeyDown(static_cast<ImGuiKey>(key));
 
     switch (key) {
-        case VK_LBUTTON: return is_mouse_down(MOUSE_LEFT);
-        case VK_MBUTTON: return is_mouse_down(MOUSE_MIDDLE);
-        case VK_RBUTTON: return is_mouse_down(MOUSE_RIGHT);
-        case VK_XBUTTON1: return is_mouse_down(MOUSE_SIDE1);
-        case VK_XBUTTON2: return is_mouse_down(MOUSE_SIDE2);
+        case VK_LBUTTON: return is_mouse_down(e_mouse_button::mouse_button_left);
+        case VK_MBUTTON: return is_mouse_down(e_mouse_button::mouse_button_middle);
+        case VK_RBUTTON: return is_mouse_down(e_mouse_button::mouse_button_right);
+        case VK_XBUTTON1: return is_mouse_down(e_mouse_button::mouse_button_side_1);
+        case VK_XBUTTON2: return is_mouse_down(e_mouse_button::mouse_button_side_2);
     }
 
     return false;
@@ -89,11 +88,11 @@ bool c_input::is_key_released(int key) {
         return ImGui::IsKeyReleased(static_cast<ImGuiKey>(key));
 
     switch (key) {
-        case VK_LBUTTON: return is_mouse_released(MOUSE_LEFT);
-        case VK_MBUTTON: return is_mouse_released(MOUSE_MIDDLE);
-        case VK_RBUTTON: return is_mouse_released(MOUSE_RIGHT);
-        case VK_XBUTTON1: return is_mouse_released(MOUSE_SIDE1);
-        case VK_XBUTTON2: return is_mouse_released(MOUSE_SIDE2);
+        case VK_LBUTTON: return is_mouse_released(e_mouse_button::mouse_button_left);
+        case VK_MBUTTON: return is_mouse_released(e_mouse_button::mouse_button_middle);
+        case VK_RBUTTON: return is_mouse_released(e_mouse_button::mouse_button_right);
+        case VK_XBUTTON1: return is_mouse_released(e_mouse_button::mouse_button_side_1);
+        case VK_XBUTTON2: return is_mouse_released(e_mouse_button::mouse_button_side_2);
     }
 
     return false;
