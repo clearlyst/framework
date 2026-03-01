@@ -32,23 +32,43 @@ void c_render::draw_cached_data(ImDrawList* draw_list)
 
             if constexpr (std::is_same_v<T, text_draw_object_t>)
             {
-                this->draw_text(draw_list, obj.m_font, obj.m_position, obj.m_text, obj.m_color, obj.m_outline_color, obj.m_draw_flags);
+                draw_text(draw_list, obj.m_font, obj.m_position, obj.m_text, obj.m_color, obj.m_outline_color, obj.m_draw_flags);
             }
             else if constexpr (std::is_same_v<T, line_draw_object_t>)
             {
-                this->draw_line(draw_list, obj.m_start, obj.m_end, obj.m_color, obj.m_thickness);
+               draw_line(draw_list, obj.m_start, obj.m_end, obj.m_color, obj.m_thickness);
+            }
+            else if constexpr (std::is_same_v<T, polyline_draw_object_t>)
+            {
+                draw_polyline(draw_list, obj.m_position, obj.m_points, obj.m_color, obj.m_anti_aliasing_flags, obj.m_thickness);
             }
             else if constexpr (std::is_same_v<T, rect_draw_object_t>)
             {
-                this->draw_rect(draw_list, obj.m_filled, obj.m_position, obj.m_size, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_thickness, obj.m_corner_rounding_flags, obj.m_outline_flags);
+                draw_rect(draw_list, obj.m_position, obj.m_size, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_thickness, obj.m_corner_rounding_flags, obj.m_outline_flags);
+            }
+            else if constexpr (std::is_same_v<T, rect_filled_draw_object_t>)
+            {
+                draw_filled_rect(draw_list, obj.m_position, obj.m_size, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_draw_flags, obj.m_outline);
+            }
+            else if constexpr (std::is_same_v<T, multi_rect_filled_draw_object_t>)
+            {
+                draw_filled_rect_multicolor(draw_list, obj.m_position, obj.m_size, obj.m_start_color, obj.m_end_color, obj.m_outline_color, obj.m_draw_flags, obj.m_outline);
             }
             else if constexpr (std::is_same_v<T, triangle_draw_object_t>)
             {
-                this->draw_triangle(draw_list, obj.m_filled, obj.m_first, obj.m_second, obj.m_third, obj.m_color, obj.m_outline_color, obj.m_rounding, obj.m_thickness, obj.m_corner_rounding_flags, obj.m_outline_flags);
+                draw_triangle(draw_list, obj.m_first, obj.m_second, obj.m_third, obj.m_color, obj.m_outline_color, obj.m_thickness, obj.m_outline);
+            }
+            else if constexpr (std::is_same_v<T, triangle_filled_draw_object_t>)
+            {
+                draw_filled_triangle(draw_list, obj.m_first, obj.m_second, obj.m_third, obj.m_color, obj.m_outline_color, obj.m_outline);
             }
             else if constexpr (std::is_same_v<T, circle_draw_object_t>)
             {
-                this->draw_cirlce(draw_list, obj.m_filled, obj.m_position, obj.m_color, obj.m_outline_color, obj.m_radius, obj.m_thickness, obj.m_outline_flags);
+                draw_circle(draw_list, obj.m_position, obj.m_color, obj.m_outline_color, obj.m_radius, obj.m_thickness, obj.m_number_segments, obj.m_outline);
+            }
+            else if constexpr (std::is_same_v<T, circle_filled_draw_object_t>)
+            {
+                draw_filled_circle(draw_list, obj.m_position, obj.m_color, obj.m_outline_color, obj.m_radius, obj.m_number_segments, obj.m_outline);
             }
         }, cmd);
     }
@@ -63,7 +83,7 @@ void c_render::set_layer(ImDrawList* draw_list, int m_index) {
 }
 
 void c_render::push_clip(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, bool m_intersect) {
-    draw_list->PushClipRect(m_position, m_position + m_size, m_intersect);
+    draw_list->PushClipRect(m_position.to_ImVec2(), m_position.add(m_size).to_ImVec2(), m_intersect);
 }
 
 void c_render::reset_clip(ImDrawList* draw_list) {
@@ -86,6 +106,12 @@ void c_render::submit(line_draw_object_t&& m_object)
     m_thread_safe_draw_data.emplace_back(std::move(m_object));
 }
 
+void c_render::submit(polyline_draw_object_t&& m_object)
+{
+   std::unique_lock lock(m_mutex);
+   m_thread_safe_draw_data.emplace_back(std::move(m_object));
+}
+
 void c_render::submit(rect_draw_object_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
@@ -106,68 +132,105 @@ void c_render::submit(circle_draw_object_t&& m_object)
 
 void c_render::draw_line(ImDrawList* draw_list, const c_vector_2d& m_start, const c_vector_2d& m_end, const c_color& m_color, float m_thickness)
 {
-    draw_list->AddLine(m_start, m_end, m_color.to_u32(), m_thickness);
+    draw_list->AddLine(m_start.to_ImVec2(), m_end.to_ImVec2(), m_color.to_u32(), m_thickness);
 }
 
-void c_render::draw_rect(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_outline_flags)
+void c_render::draw_polyline(ImDrawList* draw_list, const c_vector_2d* m_position, long long m_points, const c_color& m_color, int m_anti_aliasing_flags, float m_thickness)
 {
-    if (m_filled)
-        draw_list->AddRectFilled(m_position, m_position.add(m_size), m_color.to_u32(), m_rounding, m_corner_rounding_flags);
-    else 
-        draw_list->AddRect(m_position, m_position.add(m_size), m_color.to_u32(), m_rounding, m_corner_rounding_flags, m_thickness);
+    draw_list->AddPolyline((ImVec2*)(m_position), m_points, m_color.to_u32(), m_anti_aliasing_flags, m_thickness);
+}
 
-    if (m_outline_flags & e_rect_outline_flags::rect_flag_all_outline)
+void c_render::draw_rect(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_draw_flags)
+{
+    draw_list->AddRect(m_position.to_ImVec2(), m_position.add(m_size).to_ImVec2(), m_color.to_u32(), m_rounding, m_draw_flags);
+
+    if (m_draw_flags & e_rect_outline_flags::rect_flag_all_outline)
     {
-        draw_list->AddRect(m_position.add(1.f), m_position.add(m_size).remove(1.f), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags);
-        draw_list->AddRect(m_position.remove(1.f), m_position.add(m_size).add(1.f), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags);
+        draw_list->AddRect(m_position.add(1.f).to_ImVec2(), m_position.add(m_size).remove(1.f).to_ImVec2(), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags, 1.0f);
+        draw_list->AddRect(m_position.remove(1.f).to_ImVec2(), m_position.add(m_size).add(1.f).to_ImVec2(), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags, 1.0f);
     }
-    else if (m_outline_flags & e_rect_outline_flags::rect_flag_inner_outline)
-        draw_list->AddRect(m_position.add(1.f), m_position.add(m_size).remove(1.f), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags);
-    else if (m_outline_flags & e_rect_outline_flags::rect_flag_outer_outline)
-        draw_list->AddRect(m_position.remove(1.f), m_position.add(m_size).add(1.f), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags);
+    else if (m_draw_flags & e_rect_outline_flags::rect_flag_inner_outline)
+        draw_list->AddRect(m_position.add(1.f).to_ImVec2(), m_position.add(m_size).remove(1.f).to_ImVec2(), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags, 1.0f);
+    else if (m_draw_flags & e_rect_outline_flags::rect_flag_outer_outline)
+        draw_list->AddRect(m_position.remove(1.f).to_ImVec2(), m_position.add(m_size).add(1.f).to_ImVec2(), m_outline_color.to_u32(), m_rounding, m_corner_rounding_flags, 1.0f);
 }
 
-void c_render::draw_triangle(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, float m_rounding, float m_thickness, int m_corner_rounding_flags, int m_outline_flags)
+void c_render::draw_filled_rect(ImDrawList* draw_list,const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_color, const c_color& m_outline_color, float m_rounding, int m_draw_flags, bool m_outline)
 {
-    /* make outline, thickness, rounding for shape */
-    if (m_filled)
-        draw_list->AddTriangleFilled(m_first, m_second, m_third, m_color.to_u32());
-    else
-        draw_list->AddTriangle(m_first, m_second, m_third, m_color.to_u32());
+    draw_list->AddRectFilled(m_position.to_ImVec2(), m_position.add(m_size).to_ImVec2(), m_color.to_u32(), m_rounding, m_draw_flags);
+    
+    if (m_outline)
+        draw_list->AddRect(m_position.add(1.f).to_ImVec2(), m_position.add(m_size).remove(1.f).to_ImVec2(), m_outline_color.to_u32(), m_rounding, m_draw_flags, 1.0f);
 }
 
-void c_render::draw_cirlce(ImDrawList* draw_list, bool m_filled, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, float m_thickness, int m_outline_flags)
+void c_render::draw_filled_rect_multicolor(ImDrawList* draw_list, const c_vector_2d& m_position, const c_vector_2d& m_size, const c_color& m_start_color, const c_color& m_end_color, const c_color& m_outline_color, int m_draw_flags, bool m_outline)
 {
-    /* make outline, thickness for shape */
-    if (m_filled)
-        draw_list->AddCircleFilled(m_position, m_radius, m_color.to_u32());
-    else
-        draw_list->AddCircle(m_position, m_radius, m_color.to_u32());
+    if (m_draw_flags & e_filled_rect_multicolor_flags::rect_multicolor_vertical)
+        draw_list->AddRectFilledMultiColor(m_position.to_ImVec2(), m_position.add(m_size).to_ImVec2(), m_start_color.to_u32(), m_end_color.to_u32(), m_end_color.to_u32(), m_start_color.to_u32());
+    else if (m_draw_flags & e_filled_rect_multicolor_flags::rect_multicolor_horizontal)
+        draw_list->AddRectFilledMultiColor(m_position.to_ImVec2(), m_position.add(m_size).to_ImVec2(), m_start_color.to_u32(), m_start_color.to_u32(), m_end_color.to_u32(), m_end_color.to_u32());
+
+    if (m_outline)
+        draw_list->AddRect(m_position.add(1.f).to_ImVec2(), m_position.add(m_size).remove(1.f).to_ImVec2(), m_outline_color.to_u32(), m_draw_flags, 1.0f);
 }
 
-void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int draw_flags)
+void c_render::draw_triangle(ImDrawList* draw_list, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, float m_thickness, bool m_outline)
 {
-    draw_list->PushTextureID(m_fonts[m_font]->OwnerAtlas->TexID);
+    // add outline
+    draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_color.to_u32(), m_thickness);
+    
+    if (m_outline)
+        draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_color.to_u32(), 1.0f);
+}
 
+void c_render::draw_filled_triangle(ImDrawList* draw_list, const c_vector_2d& m_first, const c_vector_2d& m_second, const c_vector_2d& m_third, const c_color& m_color, const c_color& m_outline_color, bool m_outline)
+{
+    // add outline
+    draw_list->AddTriangleFilled(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_color.to_u32());
+
+    if (m_outline)
+        draw_list->AddTriangle(m_first.to_ImVec2(), m_second.to_ImVec2(), m_third.to_ImVec2(), m_outline_color.to_u32(), 1.0f);
+}
+
+void c_render::draw_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, float m_thickness, bool m_outline)
+{
+    // add outline
+    draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments);
+
+    if (m_outline)
+        draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments, 1.0f);
+}
+
+void c_render::draw_filled_circle(ImDrawList* draw_list, const c_vector_2d& m_position, const c_color& m_color, const c_color& m_outline_color, float m_radius, int m_number_segments, bool m_outline)
+{
+    // add outline
+    draw_list->AddCircleFilled(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments);
+
+    if (m_outline)
+        draw_list->AddCircle(m_position.to_ImVec2(), m_radius, m_color.to_u32(), m_number_segments, 1.0f);
+}
+
+void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m_position, const std::string& m_text, const c_color& m_color, const c_color& m_outline_color, int m_draw_flags)
+{
     const auto size = measure_text(m_font, m_text);
 
     c_vector_2d position = m_position;
 
-    if (draw_flags & e_text_flags::text_flag_centered_x)
+    if (m_draw_flags & e_text_flags::text_flag_centered_x)
         position.m_x -= size.m_x * 0.5f;
-
-    if (draw_flags & e_text_flags::text_flag_centered_y)
+    
+    if (m_draw_flags & e_text_flags::text_flag_centered_y)
         position.m_y -= size.m_y * 0.5f;
-
-    if (draw_flags & e_text_flags::text_flag_right_align)
+    
+    if (m_draw_flags & e_text_flags::text_flag_right_align)
         position.m_x -= size.m_x;
-
-    if (draw_flags & e_text_flags::text_flag_bottom_align)
+    
+    if (m_draw_flags & e_text_flags::text_flag_bottom_align)
         position.m_y -= size.m_y;
 
-    if (draw_flags & e_text_flags::text_flag_dropshadow)
-        draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.add(1.f), m_outline_color.to_u32(), m_text.c_str());
-    else if (draw_flags & e_text_flags::text_flag_outline) {
+    if (m_draw_flags & e_text_flags::text_flag_dropshadow)
+        draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.add(1.f).to_ImVec2(), m_outline_color.adjust_alpha(0.6f).to_u32(), m_text.c_str());
+    else if (m_draw_flags & e_text_flags::text_flag_outline) {
         static const std::array<c_vector_2d, 4> offsets = {
             c_vector_2d{ -1, 0 },
             c_vector_2d{ 1, 0 },
@@ -176,13 +239,11 @@ void c_render::draw_text(ImDrawList* draw_list, int m_font, const c_vector_2d& m
         };
 
         for (const auto& offset : offsets) {
-            draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.add(offset), m_outline_color.to_u32(), m_text.c_str());
+            draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.add(offset).to_ImVec2(), m_outline_color.adjust_alpha(0.8f).to_u32(), m_text.c_str());
         }
     }
 
-    draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position, m_color.to_u32(), m_text.c_str());
-
-    draw_list->PopTextureID();
+    draw_list->AddText(m_fonts[m_font], m_fonts[m_font]->LegacySize, position.to_ImVec2(), m_color.to_u32(), m_text.c_str());
 }
 
 float c_render::get_frame_time() {
@@ -259,7 +320,6 @@ ImFont* c_render::create_from_system(ImGuiIO* io, std::string_view font_name, fl
         return nullptr;
 
     ImFontConfig font_config;
-
     font_config.FontLoaderFlags = rasterizer_flags;
 
     return io->Fonts->AddFontFromFileTTF(font_path.data(), size, &font_config, glyph_ranges.size() == 0 ? nullptr : glyph_ranges.begin());
