@@ -39,7 +39,7 @@ public:
 	c_vector_2d get_screen_size();
 private:
 	std::array<ImFont*, e_font_names::font_counter> m_fonts;
-	std::array<ID3D11Texture2D*, e_texture_names::texture_counter> m_textures;
+	std::array<ID3D11Texture3D*, e_texture_names::texture_counter> m_textures;
 	std::deque<draw_command_t> m_thread_safe_draw_data;
 	std::shared_mutex m_mutex;
 private:
@@ -61,4 +61,5 @@ private:
 	static bool get_system_font_path(std::string_view font_name, std::string& result);
 	static ImFont* create_from_system(ImGuiIO* io, std::string_view font_name, float size, int rasterizer_flags = 0, std::initializer_list<ImWchar> glyph_ranges = {});
 	static ImFont* create_from_ttf(ImGuiIO* io, const uint8_t* ttf_data, int ttf_data_size, float size, int rasterizer_flags = 0, std::initializer_list<ImWchar> glyph_ranges = {});
+	static ID3D11ShaderResourceView* create_from_png(ID3D11Device* device, uint8_t* png_data, int png_data_size);
 };

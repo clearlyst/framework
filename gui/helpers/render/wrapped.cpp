@@ -328,3 +328,65 @@ ImFont* c_render::create_from_ttf(ImGuiIO* io, const uint8_t* ttf_data, int ttf_
 
     return io->Fonts->AddFont(&font_config);
 }
+
+ID3D11ShaderResourceView* c_render::create_from_png(ID3D11Device* device, uint8_t* png_data, int png_data_size)
+{
+    int image_width = 0;
+    int image_height = 0;
+    int channels = 0;
+
+    stbi_set_flip_vertically_on_load(false);
+
+    const unsigned char* image_data = stbi_load_from_memory(png_data, png_data_size, &image_width, &image_height, &channels, 4);
+
+    if (!image_data)
+    {
+        return nullptr;
+    }
+
+    std::vector<uint8_t> bgra(image_width * image_height * 4);
+
+    for (int i = 0; i < image_width * image_height; ++i)
+    {
+        bgra[i * 4 + 0] = image_data[i * 4 + 2]; 
+        bgra[i * 4 + 1] = image_data[i * 4 + 1]; 
+        bgra[i * 4 + 2] = image_data[i * 4 + 0]; 
+        bgra[i * 4 + 3] = image_data[i * 4 + 3]; 
+    }
+
+    D3D11_TEXTURE2D_DESC desc = {};
+    desc.Width = image_width;
+    desc.Height = image_height;
+    desc.MipLevels = 1;
+    desc.ArraySize = 1;
+    desc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+    desc.SampleDesc.Count = 1;
+    desc.Usage = D3D11_USAGE_DEFAULT;
+    desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+
+    D3D11_SUBRESOURCE_DATA init_data = {};
+    init_data.pSysMem = bgra.data();
+    init_data.SysMemPitch = image_width * 4;
+
+    ID3D11Texture2D* texture = nullptr;
+
+    if (FAILED(device->CreateTexture2D(&desc, &init_data, &texture)))
+    {
+        stbi_image_free((void*)image_data);
+        return nullptr;
+    }
+
+    ID3D11ShaderResourceView* srv = nullptr;
+
+    if (FAILED(device->CreateShaderResourceView(texture, nullptr, &srv)))
+    {
+        texture->Release();
+        stbi_image_free((void*)image_data);
+        return nullptr;
+    }
+
+    texture->Release();
+    stbi_image_free((void*)image_data);
+
+    return srv;
+}

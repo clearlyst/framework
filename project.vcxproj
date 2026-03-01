@@ -44,7 +44,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)gui\helpers\input;$(SolutionDir)gui\helpers\layout;$(SolutionDir)gui\helpers\colors;$(SolutionDir)gui\helpers\vector;$(SolutionDir)gui\helpers\render;$(SolutionDir)includes\;$(SolutionDir)depends\imgui;$(SolutionDir)\depends\freetype;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)gui\helpers\input;$(SolutionDir)gui\helpers\layout;$(SolutionDir)gui\helpers\colors;$(SolutionDir)gui\helpers\vector;$(SolutionDir)gui\helpers\render;$(SolutionDir)includes\;$(SolutionDir)depends\stb;$(SolutionDir)depends\imgui;$(SolutionDir)\depends\freetype;$(SolutionDir)depends\freetype\include;$(SolutionDir)depends\directx\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
     <LibraryPath>$(SolutionDir)depends\directx\library\x64;$(SolutionDir)depends\freetype\library;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
     <OutDir>$(SolutionDir)output\$(Configuration)\</OutDir>
     <IntDir>$(ShortProjectName)\temp\$(Configuration)\</IntDir>
@@ -297,6 +297,9 @@
     <ClInclude Include="depends\imgui\imstb_rectpack.h" />
     <ClInclude Include="depends\imgui\imstb_textedit.h" />
     <ClInclude Include="depends\imgui\imstb_truetype.h" />
+    <ClInclude Include="depends\stb\stb_image.h" />
+    <ClInclude Include="depends\stb\stb_image_write.h" />
+    <ClInclude Include="depends\stb\stb_textedit.h" />
     <ClInclude Include="gui\elements\base.hpp" />
     <ClInclude Include="gui\elements\button\button.hpp" />
     <ClInclude Include="gui\elements\category\category.hpp" />
