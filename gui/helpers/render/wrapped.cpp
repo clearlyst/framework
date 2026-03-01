@@ -94,61 +94,7 @@ void c_render::pop_clip(ImDrawList* draw_list) {
     draw_list->PopClipRect();
 }
 
-void c_render::submit(text_draw_object_t&& m_object)
-{
-    std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(line_draw_object_t&& m_object)
-{
-    std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(polyline_draw_object_t&& m_object)
-{
-   std::unique_lock lock(m_mutex);
-   m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(rect_draw_object_t&& m_object)
-{
-    std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(rect_filled_draw_object_t&& m_object)
-{
-    std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(multi_rect_filled_draw_object_t&& m_object)
-{
-    std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(triangle_draw_object_t&& m_object)
-{
-    std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(triangle_filled_draw_object_t&& m_object)
-{
-    std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(circle_draw_object_t&& m_object)
-{
-    std::unique_lock lock(m_mutex);
-    m_thread_safe_draw_data.emplace_back(std::move(m_object));
-}
-
-void c_render::submit(circle_filled_draw_object_t&& m_object)
+void c_render::draw_element(draw_command_t&& m_object)
 {
     std::unique_lock lock(m_mutex);
     m_thread_safe_draw_data.emplace_back(std::move(m_object));

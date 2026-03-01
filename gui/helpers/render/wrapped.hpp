@@ -31,19 +31,10 @@ public:
 	void reset_clip(ImDrawList* draw_list);
 	void pop_clip(ImDrawList* draw_list);
 public:
+	void draw_element(draw_command_t&& m_object);
+public:
 	float get_frame_time();
 	c_vector_2d get_screen_size();
-public:
-	void submit(text_draw_object_t&& m_object);
-	void submit(line_draw_object_t&& m_object);
-	void submit(polyline_draw_object_t&& m_object);
-	void submit(rect_draw_object_t&& m_object);
-	void submit(rect_filled_draw_object_t&& m_object);
-	void submit(multi_rect_filled_draw_object_t&& m_object);
-	void submit(triangle_draw_object_t&& m_object);
-	void submit(triangle_filled_draw_object_t&& m_object);
-	void submit(circle_draw_object_t&& m_object);
-	void submit(circle_filled_draw_object_t&& m_object);
 private:
 	std::array<ImFont*, e_font_names::font_counter> m_fonts;
 	std::deque<draw_command_t> m_thread_safe_draw_data;
