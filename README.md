@@ -9,3 +9,5 @@ This project is a comprehensive framework aimed at simplifying development proce
 [ImGui](https://github.com/ocornut/imgui)
 
 [DirectX](https://github.com/microsoft/DirectX-Graphics-Samples)
+
+[Stb](https://github.com/nothings/stb/)
